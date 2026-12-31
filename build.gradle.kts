@@ -4,7 +4,6 @@ version = "0.0.1-SNAPSHOT"
 plugins {
     java
     alias(libs.plugins.springframework.boot)
-    alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.freefair.lombok)
 }
 
@@ -19,12 +18,12 @@ repositories {
 }
 
 dependencies {
+    implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-flyway")
     runtimeOnly("com.h2database:h2") // fallback db when running the app
 
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.springframework.boot:spring-boot-flyway")
-    testImplementation("org.springframework.boot:spring-boot-data-jpa-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
     testImplementation("org.testcontainers:testcontainers-mysql")
     testRuntimeOnly("org.flywaydb:flyway-mysql")

@@ -31,7 +31,7 @@ class SpotifyPlayListRepositoryTests {
 
         @ServiceConnection
         MySQLContainer mysqlContainer() {
-            return new MySQLContainer("mysql:8.1");
+            return new MySQLContainer("mysql:8.4");
         }
     }
 
