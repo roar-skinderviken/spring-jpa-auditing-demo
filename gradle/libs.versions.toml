@@ -1,12 +1,7 @@
 [versions]
-mockito-version = "5.25.0"
-
 # plugins
 spring-boot-version = "4.2.1"
 freefair-lombok-version = "9.8.3"
-
-[libraries]
-mockito = { module = "org.mockito:mockito-core", version.ref = "mockito-version" }
 
 [plugins]
 springframework-boot = { id = "org.springframework.boot", version.ref = "spring-boot-version" }

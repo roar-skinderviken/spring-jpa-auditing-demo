@@ -34,8 +34,8 @@ dependencies {
 val mockitoAgent = configurations.create("mockitoAgent")
 
 dependencies {
-    testImplementation(libs.mockito)
-    mockitoAgent(libs.mockito) { isTransitive = false }
+    mockitoAgent(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    mockitoAgent("org.mockito:mockito-core") { isTransitive = false }
 }
 
 tasks.test {
