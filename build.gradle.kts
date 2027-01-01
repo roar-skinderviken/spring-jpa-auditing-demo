@@ -9,7 +9,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -30,18 +30,7 @@ dependencies {
     testRuntimeOnly("com.mysql:mysql-connector-j")
 }
 
-// https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
-val mockitoAgent = configurations.create("mockitoAgent")
-
-dependencies {
-    mockitoAgent(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
-    mockitoAgent("org.mockito:mockito-core") { isTransitive = false }
-}
-
-tasks.test {
-    jvmArgs(
-        "-javaagent:${mockitoAgent.asPath}",
-        "-Xshare:off"
-    )
+tasks.named<Test>("test") {
+    jvmArgs("-Xshare:off")
     useJUnitPlatform()
 }

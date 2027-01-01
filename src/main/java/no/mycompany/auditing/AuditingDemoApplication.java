@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @EnableJpaAuditing(auditorAwareRef = "auditorAwareImpl")
 @SpringBootApplication
 public class AuditingDemoApplication {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(AuditingDemoApplication.class, args);
     }
 }
